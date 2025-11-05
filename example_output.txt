@@ -1,0 +1,87 @@
+(venv) PS C:\Users\QRage\VSCode Projects\bluetti_ac200l_status> python .\ble_scan_devices.py    
+2025-11-04 21:39:13,434 INFO: Scanning for 5.0 seconds...
+Index Address             RSSI  Name
+----------------------------------------------
+1     08:3A:8D:8B:13:7E    -64  AC200L2345910001753
+2     7C:49:EB:5A:0D:CC    -58
+3     04:2D:21:26:A7:39    -64
+
+
+(venv) PS C:\Users\QRage\VSCode Projects\bluetti_ac200l_status> py .\ble_read_cells_cli.py 08:3A:8D:8B:13:7E --start 0x0060 --count 42 --details
+2025-11-05 04:36:52,324 INFO: Scanning 4.0s for device 08:3A:8D:8B:13:7E...
+2025-11-05 04:36:56,345 INFO: Found device: 08:3A:8D:8B:13:7E name=AC200L2345910001753 rssi=-62
+2025-11-05 04:37:00,104 INFO: Services resolved for BleakClientWinRT (08:3A:8D:8B:13:7E)
+2025-11-05 04:37:00,164 INFO: Write request 01030060002ac40b
+2025-11-05 04:37:00,269 INFO: Raw resp: 0103540000002214e20064000000600000000002580d0c0d0a0d0c0d0d0d0e0d0e0d0e0d0e0d0f0d0e0d0f0d0e0d0e0d0d0d0e0d0f00420042004100000000000000000000000000000000000000000000007f00e00000b43e
+
+Raw registers (count=42):
+ R001: 0x0000 / 0
+ R002: 0x0022 / 34
+ R003: 0x14E2 / 5346
+ R004: 0x0064 / 100
+ R005: 0x0000 / 0
+ R006: 0x0060 / 96
+ R007: 0x0000 / 0
+ R008: 0x0000 / 0
+ R009: 0x0258 / 600
+ R010: 0x0D0C / 3340
+ R011: 0x0D0A / 3338
+ R012: 0x0D0C / 3340
+ R013: 0x0D0D / 3341
+ R014: 0x0D0E / 3342
+ R015: 0x0D0E / 3342
+ R016: 0x0D0E / 3342
+ R017: 0x0D0E / 3342
+ R018: 0x0D0F / 3343
+ R019: 0x0D0E / 3342
+ R020: 0x0D0F / 3343
+ R021: 0x0D0E / 3342
+ R022: 0x0D0E / 3342
+ R023: 0x0D0D / 3341
+ R024: 0x0D0E / 3342
+ R025: 0x0D0F / 3343
+ R026: 0x0042 / 66
+ R027: 0x0042 / 66
+ R028: 0x0041 / 65
+ R029: 0x0000 / 0
+ R030: 0x0000 / 0
+ R031: 0x0000 / 0
+ R032: 0x0000 / 0
+ R033: 0x0000 / 0
+ R034: 0x0000 / 0
+ R035: 0x0000 / 0
+ R036: 0x0000 / 0
+ R037: 0x0000 / 0
+ R038: 0x0000 / 0
+ R039: 0x0000 / 0
+ R040: 0x007F / 127
+ R041: 0x00E0 / 224
+ R042: 0x0000 / 0
+
+Detected divisor: /1000
+
+Divisor sequences (likely cells):
+  window idx 10..25 (length=16) -> absolute addresses 0x0069 .. 0x0078
+    cell_01: 3.34 V
+    cell_02: 3.338 V
+    cell_03: 3.34 V
+    cell_04: 3.341 V
+    cell_05: 3.342 V
+    cell_06: 3.342 V
+    cell_07: 3.342 V
+    cell_08: 3.342 V
+    cell_09: 3.343 V
+    cell_10: 3.342 V
+    cell_11: 3.343 V
+    cell_12: 3.342 V
+    cell_13: 3.342 V
+    cell_14: 3.341 V
+    cell_15: 3.342 V
+    cell_16: 3.343 V
+
+Pack summary:
+  cells_count: 16
+  total_voltage: 53.465 V
+  average_cell: 3.342 V
+  min_cell: 3.338 V
+  max_cell: 3.343 V
